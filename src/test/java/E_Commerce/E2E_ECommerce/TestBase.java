@@ -11,7 +11,9 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.ie.InternetExplorerDriver;
 import org.openqa.selenium.safari.SafariDriver;
 import org.testng.ITestResult;
@@ -30,7 +32,7 @@ public class TestBase extends AbstractTestNGCucumberTests {
 	
 	@BeforeClass
 	@Parameters ({"browser"})
-	public void setUp(@Optional ("firefox") String browser) {
+	public void setUp(@Optional ("firefox-headless") String browser) {
 		if (browser.equalsIgnoreCase("firefox")) {
 			 Driver = new FirefoxDriver();
 		} else if (browser.equalsIgnoreCase("chrome")) {
@@ -39,7 +41,22 @@ public class TestBase extends AbstractTestNGCucumberTests {
 			 Driver = new InternetExplorerDriver();
 		} else if (browser.equalsIgnoreCase("safari")) {
 			 Driver = new SafariDriver();
-		} else {
+		} 
+		else if (browser.equalsIgnoreCase("chrome-headless")) {
+		    ChromeOptions options = new ChromeOptions();
+		    options.addArguments("--headless");
+		    options.addArguments("--window-size=1920,1080");
+		    Driver = new ChromeDriver(options);
+		}
+
+		else if (browser.equalsIgnoreCase("firefox-headless")) {
+            FirefoxOptions options = new FirefoxOptions();
+            options.addArguments("--headless");
+            options.addArguments("--width=1920");
+            options.addArguments("--height=1080");
+            Driver = new FirefoxDriver(options);
+        }
+		else {
 			throw new IllegalArgumentException("Browser not supported: " + browser);
 		}
 		Driver.manage().window().maximize();
