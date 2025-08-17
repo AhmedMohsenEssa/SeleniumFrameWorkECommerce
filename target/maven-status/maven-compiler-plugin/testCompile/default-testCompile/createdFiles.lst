@@ -1,0 +1,5 @@
+E_Commerce\E2E_ECommerce\TestCartPage.class
+E_Commerce\E2E_ECommerce\TestCheckoutPage.class
+E_Commerce\E2E_ECommerce\TestLoginPage.class
+E_Commerce\E2E_ECommerce\TestProductPage.class
+E_Commerce\E2E_ECommerce\TestBase.class

@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+<suite name="E2E Suite">
+	<parameter name="browser" value="firefox" />
+	<test name="E2E Test" preserve-order="true">
+		<classes>		
+			<class name="E_Commerce.E2E_ECommerce.TestCheckoutPage"/>
+		</classes>
+	</test>
+</suite> 

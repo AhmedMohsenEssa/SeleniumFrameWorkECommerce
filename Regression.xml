@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+<suite name="Regression Suite">
+	<parameter name="browser" value="firefox" />
+	<test name="Regression Test" preserve-order="true">
+		<classes>
+			<class name="E_Commerce.E2E_ECommerce.TestLoginPage"/>
+			<class name="E_Commerce.E2E_ECommerce.TestProductPage"/>
+			<class name="E_Commerce.E2E_ECommerce.TestCartPage"/>			
+			<class name="E_Commerce.E2E_ECommerce.TestCheckoutPage"/>
+		</classes>
+	</test>
+</suite> 
